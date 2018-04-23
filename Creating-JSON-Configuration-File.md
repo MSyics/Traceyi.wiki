@@ -1,5 +1,3 @@
-# Creating JSON Configuration File
-
 JSON ファイルを使用した構成
 
 ## 最小構成

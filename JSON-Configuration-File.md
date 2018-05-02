@@ -67,7 +67,9 @@ JSON ファイルを使用した構成
 "Console": [
   {
     "Name": "console",
-    "UseGlobalLock": true,
+    "UseLock": true,
+    "UseAsync": true,
+    "CloseTimeout": "00:00:01",
     "NewLine": "\r\n",
     "Encoding": "UTF-8",
     "UseErrorStream": false,
@@ -81,7 +83,9 @@ JSON ファイルを使用した構成
 | 名前           | 必須  | 型     | 初期値              | 説明                                                 |
 | -------------- | ----- | ------ | ------------------- | ---------------------------------------------------- |
 | Name           | true  | string |                     | リスナー名称                                             |
-| UseGlobalLock  | false | bool   | true                | トレース情報を出力する際に排他ロックする場合は true、それ以外は false |
+| UseLock  | false | bool   | true                | トレース情報を出力する際に排他ロックする場合は true、それ以外は false |
+| UseAsync  | false | bool   | true                | トレース情報を非同期出力する場合は true、それ以外は false |
+| CloseTimeout  | false | bool   | -1 milliseconds   | 終了処理のタイムアウト値を指定 |
 | NewLine        | false | string | Environment.NewLine | 改行文字を指定                                        |
 | Encoding       | false | string | UTF-8               | エンコーディングを指定                                        |
 | UseErrorStream | false | bool   | false               | 標準エラーストルームに出力する場合は true、それ以外は false         |
@@ -95,7 +99,9 @@ JSON ファイルを使用した構成
 "File": [
   {
     "Name": "file",
-    "UseGlobalLock": true,
+    "UseLock": true,
+    "UseAsync": true,
+    "CloseTimeout": "00:00:01",
     "NewLine": "\r\n",
     "Encoding": "UTF-8",
     "Path": "",
@@ -112,6 +118,8 @@ JSON ファイルを使用した構成
 | ------------- | ----- | ------ | ------------------- | ------------------------------------------------------------------------------------------ |
 | Name          | true  | string |                     | リスナー名称                                                                                   |
 | UseGlobalLock | false | bool   | true                | トレース情報を出力する際に排他ロックする場合は true、それ以外は false                                       |
+| UseAsync  | false | bool   | true                | トレース情報を非同期出力する場合は true、それ以外は false |
+| CloseTimeout  | false | bool   | -1 milliseconds   | 終了処理のタイムアウト値を指定 |
 | NewLine       | false | string | Environment.NewLine | 改行文字を指定                                                                              |
 | Encoding      | false | string | UTF-8               | エンコーディングを指定                                                                              |
 | Path          | false | string | _空白_              | ファイルパスを指定</br>空白の場合は <実行パス>\<実行アプリケーション名>.log に出力</br>ファイル名にレイアウト書式の指定可 |
@@ -204,3 +212,7 @@ Layout: {
   }
 }
 ```
+## UseAsync と UseLock の指定で使用するロック種別
+
+UseAsync を true に設定したときの非同期処理では AyncLock を使用します。
+また、false に設定したときの同期処理では lock を使用します。

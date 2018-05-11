@@ -9,6 +9,8 @@ class Program
         Tracer = Traceable.Get()
 
         Tracer.Infomation("message");
+
+        Tracer.Shutdown();
     }
 
     Tracer Tracer { get; };
@@ -28,6 +30,21 @@ public class Startup
     }
 
     public IConfiguration Configuration { get; }
+
+    public void Configure(IApplicationBuilder app, IHostingEnvironment env, IApplicationLifetime applicationLifetime)
+    {
+        applicationLifetime.ApplicationStopping.Register(() =>
+        {
+            Traceable.Shutdown();
+        });
+
+        if (env.IsDevelopment())
+        {
+            app.UseDeveloperExceptionPage();
+        }
+
+        app.UseMvc();
+    }
 }
 ```
 

@@ -44,7 +44,6 @@ JSON ファイルを使用した構成
 | Stop    | 停止                                     |
 | Warning | 注意                                     |
 | Error   | エラー                                      |
-| Calling | 実行中の操作                              |
 | Elapsed | 経過時間                                 |
 | Actions | Debug, Info, Start, Stop, Warning, Error |
 | All     | すべて                                      |

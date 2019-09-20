@@ -213,5 +213,6 @@ Layout: {
 ```
 ## UseAsync と UseLock の指定で使用するロック種別
 
-UseAsync を true に設定したときの非同期処理では AyncLock を使用します。
-また、false に設定したときの同期処理では lock を使用します。
+~~UseAsync を true に設定したときの非同期処理では AyncLock を使用します。~~  
+~~また、false に設定したときの同期処理では lock を使用します。~~  
+v3.0.0 の非同期処理変更により UseAsync の場合でも lock を使用するように変更

@@ -19,7 +19,6 @@ JSON ファイルを使用した構成
   {
     "Name": "",
     "Filters": "All",
-    "UseMemberInfo": true,
     "Listeners": [ "console" ]
   }
 ]
@@ -29,7 +28,6 @@ JSON ファイルを使用した構成
 | ------------- | ----- | -------- | ------ | ------------------------------------------- |
 | Name          | false | string   | _空白_ | Tracer の名前                                |
 | Filters       | false | string   | All    | トレース動作のフィルターを指定                         |
-| UseMemberInfo | false | bool     | true   | クラスメンバー情報を取得する場合は true、それ以外は false |
 | Listeners     | true  | string[] |        | 登録する Listener の名前を指定                  |
 
 ### Filters 項目
@@ -44,6 +42,7 @@ JSON ファイルを使用した構成
 | Stop    | 停止                                     |
 | Warning | 注意                                     |
 | Error   | エラー                                      |
+| Critical | 重大                                 |
 | Elapsed | 経過時間                                 |
 | Actions | Debug, Info, Start, Stop, Warning, Error |
 | All     | すべて                                      |

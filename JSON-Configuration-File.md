@@ -72,7 +72,7 @@ JSON ファイルを使用した構成
     "Encoding": "UTF-8",
     "UseErrorStream": false,
     "Layout": {
-      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{class}{tab}{member}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
+      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
     }
   }
 ]
@@ -106,7 +106,7 @@ JSON ファイルを使用した構成
     "MaxLength": 0,
     "LeaveFiles": false,
     "Layout": {
-      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{class}{tab}{member}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
+      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
     }
   }
 ]
@@ -159,7 +159,7 @@ Layout.Format や File.Path に出力する項目と書式を指定
 ```json
 // 初期値
 Layout: {
-  "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{class}{tab}{member}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
+  "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
 }
 ```
 
@@ -172,8 +172,6 @@ Layout: {
 | {message}     | Object ||
 | {activityId}  | Object ||
 | {operationId} | Object ||
-| {class}       | Type | Tracer.UseMemberInfo = true が必要|
-| {member}      | MemberInfo | Tracer.UseMemberInfo = true が必要|
 | {threadId}    | int ||
 | {processId}   | int ||
 | {processName} | string ||

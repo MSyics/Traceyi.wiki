@@ -36,15 +36,15 @@ JSON ファイルを使用した構成
 
 | 名前    | 説明                                     |
 | ------- | ---------------------------------------- |
-| Debug   | デバッグ                                       |
+| Trace   | トレース                                  |
+| Debug   | デバッグ                                  |
 | Info    | 通知                                     |
-| Start   | 開始                                     |
-| Stop    | 停止                                     |
 | Warning | 注意                                     |
 | Error   | エラー                                      |
 | Critical | 重大                                 |
-| Elapsed | 経過時間                                 |
-| Actions | Debug, Info, Start, Stop, Warning, Error |
+| Start   | 開始                                     |
+| Stop    | 停止                                     |
+| Actions | Info, Warning, Error, Critical, Start, Stop |
 | All     | すべて                                      |
 
 ## Listener の設定
@@ -72,7 +72,7 @@ JSON ファイルを使用した構成
     "Encoding": "UTF-8",
     "UseErrorStream": false,
     "Layout": {
-      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
+      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{elapsed:d\\.hh\\:mm\\:ss\\.fffffff}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
     }
   }
 ]
@@ -106,7 +106,7 @@ JSON ファイルを使用した構成
     "MaxLength": 0,
     "LeaveFiles": false,
     "Layout": {
-      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
+      "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{elapsed:d\\.hh\\:mm\\:ss\\.fffffff}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
     }
   }
 ]
@@ -136,6 +136,7 @@ Layout.Format や File.Path に出力する項目と書式を指定
 ```json
 "{dateTime:yyyy/MM/dd HH:mm:ss.ffff}"
 "{action:D}"
+"{elapsed:d\\.hh\\:mm\\:ss\\.fffffff}"
 ```
 
 ### カスタム書式設定
@@ -159,7 +160,7 @@ Layout.Format や File.Path に出力する項目と書式を指定
 ```json
 // 初期値
 Layout: {
-  "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
+  "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{elapsed:d\\.hh\\:mm\\:ss\\.fffffff}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
 }
 ```
 
@@ -169,6 +170,7 @@ Layout: {
 | {newLine}     | 改行 | NewLine 要素で指定された改行文字 |
 | {dateTime}    | DateTime     ||
 | {action}      | TraceAction ||
+| {elapsed}     | TimeSpan     ||
 | {message}     | Object ||
 | {activityId}  | Object ||
 | {operationId} | Object ||

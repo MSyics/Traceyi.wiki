@@ -178,6 +178,8 @@ Layout: {
 | {processId}   | int ||
 | {processName} | string ||
 | {machineName} | string ||
+| {eventId} | int | ILogger で使用可 |
+| {eventName} | string | ILogger で使用可 |
 
 #### File.Path
 

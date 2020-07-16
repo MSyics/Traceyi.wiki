@@ -180,6 +180,9 @@ Layout: {
 | {machineName} | string ||
 | {eventId} | int | ILogger で使用可 |
 | {eventName} | string | ILogger で使用可 |
+| {scopeNumber} | int| スコープ番号 |
+| {scopeId} | string | スコープ識別子 |
+| {parentId} | string | 親スコープ識別子 |
 
 #### File.Path
 

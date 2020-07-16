@@ -17,6 +17,22 @@ class Program
 }
 ```
 
+ConfigureLogging
+
+```csharp
+public static IHostBuilder CreateHostBuilder(string[] args) =>
+    Host.CreateDefaultBuilder(args)
+        .ConfigureLogging((context, builder) =>
+        {
+            builder.ClearProviders();
+            builder.AddTraceyi(context.Configuration);
+        })
+        .ConfigureWebHostDefaults(webBuilder =>
+        {
+            webBuilder.UseStartup<Startup>();
+        });
+```
+
 Setup Web Application
 
 ```csharp

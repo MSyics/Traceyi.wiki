@@ -99,12 +99,14 @@ JSON ファイルを使用した構成
     "Name": "file",
     "UseLock": true,
     "UseAsync": true,
+    "UseMutex": false,
+    "KeepFilesOpen": true,
     "CloseTimeout": "00:00:01",
     "NewLine": "\r\n",
     "Encoding": "UTF-8",
     "Path": "",
     "MaxLength": 0,
-    "LeaveFiles": false,
+    "MaxArchiveCount": 10,
     "Layout": {
       "Format": "{dateTime:yyyy/MM/dd}{tab}{dateTime:HH:mm:ss.ffff}{tab}{action}{tab}{elapsed:d\\.hh\\:mm\\:ss\\.fffffff}{tab}{operationId}{tab}{activityId}{tab}{threadId}{tab}{processId}{tab}{processName}{tab}{machineName}{tab}{message}"
     }
@@ -115,13 +117,16 @@ JSON ファイルを使用した構成
 | 名前          | 必須  | 型     | 初期値              | 説明                                                                                       |
 | ------------- | ----- | ------ | ------------------- | ------------------------------------------------------------------------------------------ |
 | Name          | true  | string |                     | リスナー名称                                                                                   |
-| UseGlobalLock | false | bool   | true                | トレース情報を出力する際に排他ロックする場合は true、それ以外は false                                       |
+| UseLock | false | bool   | false                | トレース情報を出力する際に排他ロックする場合は true、それ以外は false                                       |
 | UseAsync  | false | bool   | true                | トレース情報を非同期出力する場合は true、それ以外は false |
+| UseMutex  | false | bool   | false                | 複数プロセス（またはリスナー）から同じファイルへ書き込み場合に排他制御する場合は true、それ以外は false |
+| KeepFilesOpen  | false | bool   | true      | ファイルを開いたままにする場合は true、それ以外は false、複数プロセス（またはリスナー）から同一ファイルへ書き込む場合に開いたままだと MaxLength 処理ができないため MaxLength > 0 かつ UseMutex = true の場合は false に強制設定 |
 | CloseTimeout  | false | bool   | -1 milliseconds   | 終了処理のタイムアウト値を指定 |
 | NewLine       | false | string | Environment.NewLine | 改行文字を指定                                                                              |
 | Encoding      | false | string | UTF-8               | エンコーディングを指定                                                                              |
 | Path          | false | string | _空白_              | ファイルパスを指定</br>空白の場合は <実行パス>\<実行アプリケーション名>.log に出力</br>ファイル名にレイアウト書式の指定可 |
 | MaxLength     | false | long   | 0                   | ファイルの最大バイトサイズ</br>このサイズを超えるときに新しいファイルが作成され、作成済みのファイルに連番が振られる                  |
+| MaxArchiveCount  | false | int   | 10              | 最大アーカイブ数、0 以下の場合はアーカイブしない、アーカイブファイルには連番が振られる |
 | LeaveFiles    | false | bool   | false               | ファイルの最大バイト数を超えたファイルを残す場合は true、それ以外は false                                       |
 | Layout        | false | Layout |                     | 出力レイアウトを指定                                                                             |
 

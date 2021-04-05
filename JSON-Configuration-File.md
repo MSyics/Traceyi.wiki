@@ -85,6 +85,7 @@ JSON ファイルを使用した構成
 | 名前           | 必須  | 型     | 初期値              | 説明                                                 |
 | -------------- | ----- | ------ | ------------------- | ---------------------------------------------------- |
 | Name           | true  | string |                     | リスナー名称                                             |
+| Concurrency    | false | int    | 1                   | 同時実行数 |
 | UseLock        | false | bool   | true                | トレース情報を出力する際に排他ロックする場合は true、それ以外は false |
 | UseAsync       | false | bool   | true                | トレース情報を非同期出力する場合は true、それ以外は false |
 | CloseTimeout   | false | bool   | -1 milliseconds     | 終了処理のタイムアウト値を指定 |
@@ -124,6 +125,7 @@ JSON ファイルを使用した構成
 | 名前            | 必須  | 型     | 初期値              | 説明                                                                                       |
 | --------------- | ----- | ------ | ------------------- | ------------------------------------------------------------------------------------------ |
 | Name            | true  | string |                     | リスナー名称                                                                                   |
+| Concurrency    | false | int    | 1                   | 同時実行数 |
 | UseLock         | false | bool   | false               | トレース情報を出力する際に排他ロックする場合は true、それ以外は false                                       |
 | UseAsync        | false | bool   | true                | トレース情報を非同期出力する場合は true、それ以外は false |
 | UseMutex        | false | bool   | false               | 複数プロセス（またはリスナー）から同じファイルへ書き込み場合に排他制御する場合は true、それ以外は false |

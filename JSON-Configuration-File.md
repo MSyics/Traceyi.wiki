@@ -123,7 +123,7 @@ JSON ファイルを使用した構成
 | Name            | true  | string |                     | リスナー名称                                                                                   |
 | UseLock         | false | bool   | false               | トレース情報を出力する際に排他ロックする場合は true、それ以外は false                                       |
 | UseAsync        | false | bool   | true                | トレース情報を非同期出力する場合は true、それ以外は false |
-| Concurrency    | false | int    | 1                   | 受信イベントの並列処理数 |
+| Demux           | false | int    | 1                   | 受信イベントの処理分割数 |
 | UseMutex        | false | bool   | false               | 複数プロセス（またはリスナー）から同じファイルへ書き込み場合に排他制御する場合は true、それ以外は false |
 | KeepFilesOpen   | false | bool   | true                | ファイルを開いたままにする場合は true、それ以外は false、複数プロセス（またはリスナー）から同一ファイルへ書き込む場合に開いたままだと MaxLength 処理ができないため MaxLength > 0 かつ UseMutex = true の場合は false に強制設定 |
 | CloseTimeout    | false | bool   | -1 milliseconds     | 終了処理のタイムアウト値を指定 |
@@ -252,7 +252,7 @@ Layout: {
 | processId | int ||
 | processName | string ||
 | machineName | string ||
-| index | string | 並列処理のインデックス |
+| index | string | 受信イベント処理分割インデックス |
 
 ## カスタムリスナーの設定
 
